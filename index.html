@@ -1,73 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>College Portal with Survey</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Form</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
 
-    <!-- Registration Form -->
-    <div id="registerDiv">
-      <h2>Student Registration</h2>
-      <form id="registerForm">
-        <input type="text" id="regName" placeholder="Full Name" required>
-        <input type="email" id="regEmail" placeholder="Email" required>
-        <input type="password" id="regPass" placeholder="Password" required>
-        <button type="submit">Register</button>
-      </form>
-      <p>Already registered? <span id="showLogin">Login here</span></p>
-    </div>
+<div class="container">
+    <h2>Student Feedback Survey</h2>
 
-    <!-- Login Form -->
-    <div id="loginDiv" class="hidden">
-      <h2>Student Login</h2>
-      <form id="loginForm">
-        <input type="email" id="loginEmail" placeholder="Email" required>
-        <input type="password" id="loginPass" placeholder="Password" required>
-        <button type="submit">Login</button>
-      </form>
-      <p>Not registered? <span id="showRegister">Register here</span></p>
-    </div>
-
-    <!-- Eligibility Form -->
-    <div id="eligibilityDiv" class="hidden">
-      <h2>Check College Eligibility</h2>
-      <form id="eligibilityForm">
-        <input type="number" id="apgecetRank" placeholder="AP PGECET Rank" required>
-        <input type="number" id="graduationMarks" placeholder="Graduation Percentage" required>
-        <button type="submit">Check Eligibility</button>
-      </form>
-      <div id="result"></div>
-      <button id="logoutBtn">Logout</button>
-    </div>
-
-    <!-- Survey Form -->
-    <div id="surveyDiv" class="hidden">
-      <h2>Student Survey</h2>
-      <form id="surveyForm">
-        <label>Preferred Branch:</label>
-        <select id="branch" required>
-          <option value="">Select Branch</option>
-          <option value="CSE">CSE</option>
-          <option value="ECE">ECE</option>
-          <option value="ME">ME</option>
+    <form id="surveyForm" novalidate>
+        <div class="field">
+        <label>Name</label>
+        <input type="text" id="name">
+        <small class="error" id="nameErr"></small></div>
+<div class="field">
+        <label>Department</label>
+        <input type="text" id="dept">
+        <small class="error" id="deptErr"></small></div>
+<div class="field">
+        <label>Rate the Course</label>
+        <select id="rating">
+            <option value="">--Select--</option>
+            <option value="Excellent">Excellent</option>
+            <option value="Good">Good</option>
+            <option value="Average">Average</option>
+            <option value="Poor">Poor</option>
         </select>
-        <label>Interested in Research? </label>
-        <input type="radio" name="research" value="Yes" required> Yes
-        <input type="radio" name="research" value="No" required> No
-        <label>Additional Comments:</label>
-        <textarea id="comments" placeholder="Your comments..."></textarea>
-        <button type="submit">Submit Survey</button>
-      </form>
-      <div id="surveyResult"></div>
-      <button id="surveyLogout">Logout</button>
-    </div>
+        <small class="error" id="ratingErr"></small></div>
 
-  </div>
+        <button type="submit">Submit</button>
+    </form>
 
-  <script src="script.js"></script>
+    <h3>Collected Responses</h3>
+    <div id="output"></div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
